@@ -1,0 +1,428 @@
+.tracker-dialog,
+.tracker-reminder-banner {
+  --dialog-ink: #202921;
+  --dialog-muted: #58635a;
+  --dialog-green: #17392b;
+  --dialog-line: #dde3dc;
+  --dialog-focus: #3f8060;
+  color: var(--dialog-ink);
+}
+
+.tracker-dialog {
+  width: min(100% - 2rem, 35rem);
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--dialog-line);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 24px 90px #11291c33;
+  font: inherit;
+}
+
+.tracker-dialog::backdrop {
+  background: #14271d66;
+  backdrop-filter: blur(3px);
+}
+
+.tracker-dialog-inner {
+  padding: clamp(1.25rem, 5vw, 2rem);
+}
+
+.tracker-dialog-header {
+  position: relative;
+  margin-bottom: 1.4rem;
+}
+
+.tracker-dialog-emblem,
+.tracker-reminder-icon {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: #e8f3df;
+  color: var(--dialog-green);
+}
+
+.tracker-dialog-header h2 {
+  margin: .75rem 0 .3rem;
+  font-size: clamp(1.45rem, 4.5vw, 1.85rem);
+  font-weight: 720;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.tracker-dialog-header p,
+.tracker-task-editor-heading p,
+.tracker-field-hint {
+  margin: 0;
+  color: var(--dialog-muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.tracker-dialog-close {
+  position: absolute;
+  inset: 0 0 auto auto;
+}
+
+.tracker-dialog-fields,
+.tracker-check-in {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tracker-field-row {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+}
+
+.tracker-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: .35rem;
+  font-size: .855rem;
+  font-weight: 620;
+}
+
+.tracker-field small {
+  color: var(--dialog-muted);
+  font-size: .75rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.tracker-field input,
+.tracker-field textarea,
+.tracker-field select,
+.tracker-task-row input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: .62rem .7rem;
+  border: 1px solid var(--dialog-line);
+  border-radius: 10px;
+  background: #fbfcfa;
+  color: var(--dialog-ink);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 450;
+}
+
+.tracker-field textarea {
+  resize: vertical;
+}
+
+.tracker-field input::placeholder,
+.tracker-field textarea::placeholder,
+.tracker-task-row input::placeholder {
+  color: #69766c;
+}
+
+.tracker-field select:disabled,
+.tracker-field input:read-only {
+  background: #f0f2ed;
+  color: var(--dialog-muted);
+}
+
+.tracker-dialog button:focus-visible,
+.tracker-reminder-banner button:focus-visible,
+.tracker-dialog input:focus-visible,
+.tracker-dialog textarea:focus-visible,
+.tracker-dialog select:focus-visible,
+.tracker-check-in-option input:focus-visible + span {
+  outline: 2px solid var(--dialog-focus);
+  outline-offset: 2px;
+}
+
+.tracker-dialog-primary,
+.tracker-dialog-secondary,
+.tracker-dialog-small,
+.tracker-icon-button {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  padding: .55rem .9rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.tracker-dialog-primary {
+  background: var(--dialog-green);
+  color: #fff;
+}
+
+.tracker-dialog-primary:hover:not(:disabled) {
+  background: #24533c;
+}
+
+.tracker-dialog-secondary {
+  border-color: var(--dialog-line);
+  background: #fff;
+  color: var(--dialog-green);
+}
+
+.tracker-dialog-secondary:hover:not(:disabled),
+.tracker-dialog-small:hover:not(:disabled),
+.tracker-icon-button:hover:not(:disabled) {
+  background: #edf2eb;
+}
+
+.tracker-dialog-small {
+  min-height: 2.2rem;
+  flex: 0 0 auto;
+  padding: .3rem .55rem;
+  background: #eff4eb;
+  color: var(--dialog-green);
+}
+
+.tracker-icon-button {
+  width: 2.25rem;
+  min-height: 2.25rem;
+  flex: 0 0 auto;
+  padding: .2rem;
+  background: transparent;
+  color: var(--dialog-muted);
+}
+
+.tracker-dialog button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.tracker-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .55rem;
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid #edf0eb;
+}
+
+.tracker-dialog-error {
+  margin: 1rem 0 0;
+  padding: .62rem .75rem;
+  border: 1px solid #efd6d0;
+  border-radius: 8px;
+  background: #fcf0ed;
+  color: #8d3529;
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+.tracker-task-editor {
+  display: grid;
+  gap: .7rem;
+  padding: .83rem;
+  border: 1px solid var(--dialog-line);
+  border-radius: 12px;
+}
+
+.tracker-task-editor-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .55rem;
+}
+
+.tracker-task-editor-heading h3 {
+  margin: 0 0 .2rem;
+  font-size: .9rem;
+}
+
+.tracker-task-editor-heading p {
+  font-size: .77rem;
+}
+
+.tracker-task-rows {
+  display: grid;
+  gap: .5rem;
+}
+
+.tracker-task-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.75rem 2.25rem;
+  align-items: center;
+  gap: .4rem;
+}
+
+.tracker-task-duration {
+  position: relative;
+}
+
+.tracker-task-duration input {
+  padding-right: 2rem;
+}
+
+.tracker-task-duration span {
+  position: absolute;
+  top: 50%;
+  right: .5rem;
+  color: var(--dialog-muted);
+  font-size: .68rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.tracker-check-in legend {
+  margin: 0 0 .45rem;
+  padding: 0;
+  font-size: .85rem;
+  font-weight: 620;
+}
+
+.tracker-check-in-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .55rem;
+}
+
+.tracker-check-in-option {
+  position: relative;
+}
+
+.tracker-check-in-option input {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.tracker-check-in-option span {
+  display: flex;
+  min-height: 2.8rem;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .35rem;
+  border: 1px solid var(--dialog-line);
+  border-radius: 10px;
+  color: var(--dialog-green);
+  font-size: .85rem;
+  font-weight: 620;
+  text-align: center;
+  cursor: pointer;
+}
+
+.tracker-check-in-option input:checked + span {
+  border-color: #86ab8e;
+  background: #edf5e7;
+}
+
+.tracker-check-in-option input:disabled + span {
+  opacity: .5;
+  cursor: default;
+}
+
+.tracker-reminder-toggle {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: .9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.tracker-reminder-toggle input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--dialog-green);
+}
+
+.tracker-reminder-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin: 0 0 1rem;
+  padding: .8rem .9rem;
+  border: 1px solid #d2e0b6;
+  border-radius: 14px;
+  background: #edf3dc;
+}
+
+.tracker-reminder-message,
+.tracker-reminder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.tracker-reminder-message {
+  flex-wrap: nowrap;
+  gap: .7rem;
+}
+
+.tracker-reminder-icon {
+  background: #deebaa;
+}
+
+.tracker-reminder-message p,
+.tracker-reminder-heading {
+  margin: 0;
+  font-size: .85rem;
+  line-height: 1.4;
+}
+
+.tracker-reminder-heading {
+  font-weight: 740;
+}
+
+.tracker-reminder-message span {
+  color: var(--dialog-muted);
+}
+
+@media (max-width: 460px) {
+  .tracker-field-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tracker-task-row {
+    grid-template-columns: minmax(0, 1fr) 4.95rem 1.75rem;
+    gap: .3rem;
+  }
+
+  .tracker-task-row .tracker-icon-button {
+    width: 1.75rem;
+  }
+}
+
+.tracker-device-reminders {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line, #dfe8d9);
+}
+
+.tracker-device-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

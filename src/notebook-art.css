@@ -1,0 +1,64 @@
+.notebook-art { aspect-ratio: 3 / 2; }
+.notebook-art-book {
+  position: absolute;
+  inset: 24% 17% 23% 14%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  transform: rotate(-13deg) skewY(5deg);
+  border: solid #152d22;
+  border-width: 0 3px 6px;
+  border-radius: 13% 13% 12% 12%;
+  background: #152d22;
+  box-shadow: 0 0.8em 1.5em #102a1e60;
+}
+.notebook-art-page {
+  position: relative;
+  border-radius: 13% 10% 9% 7%;
+  background: #f4e8cb;
+}
+.notebook-art-page::before {
+  content: '';
+  position: absolute;
+  top: 24%;
+  left: 19%;
+  width: 63%;
+  height: 50%;
+  background: repeating-linear-gradient(to bottom, #7e9b73 0 10%, transparent 10% 30%);
+  opacity: .75;
+}
+.notebook-art-page-left {
+  border-right: 2px solid #bcad84;
+  background: linear-gradient(90deg, #f3e5c5 70%, #dfcfaa);
+}
+.notebook-art-page-right {
+  background: linear-gradient(90deg, #dfcfaa, #fff1d2 26%);
+}
+.notebook-art-page-right::after {
+  content: '';
+  position: absolute;
+  right: 14%;
+  bottom: 12%;
+  width: 29%;
+  height: 28%;
+  background: #cfdf90;
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 76% 100%, 0 100%);
+}
+.notebook-art-pencil {
+  position: absolute;
+  right: 3%;
+  bottom: 30%;
+  width: 49%;
+  height: 9%;
+  transform: rotate(-35deg);
+  clip-path: polygon(0 50%, 14% 0, 94% 0, 100% 20%, 100% 80%, 94% 100%, 14% 100%);
+  background: linear-gradient(90deg, #364a36 0 5%, #f6e6bc 5% 15%, #e5b24d 15% 80%, #f4e6bd 80% 87%, #a4bb90 87%);
+}
+.notebook-art-sparkle {
+  position: absolute;
+  top: 11%;
+  right: 17%;
+  width: 12%;
+  aspect-ratio: 1;
+  background: #c8df9c;
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+}

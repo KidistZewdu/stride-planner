@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.npm-cache/
+.tmp/
+data/
+*.sqlite
+*.sqlite-*
+*.log

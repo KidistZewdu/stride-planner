@@ -1,0 +1,1 @@
+export function writeOfflineWorker(directory: string): void

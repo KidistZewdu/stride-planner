@@ -1,0 +1,15 @@
+{
+  "name": "Stride private demo",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "forwardPorts": [
+    4174
+  ],
+  "portsAttributes": {
+    "4174": {
+      "label": "Stride private demo",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "npm ci && npm run build",
+  "postStartCommand": "nohup node server/index.mjs >/tmp/stride-preview.log 2>&1 </dev/null &"
+}

@@ -1,0 +1,1 @@
+export function isReminderMinute(start: string, end: string, current: number): boolean
